@@ -1,0 +1,195 @@
+c:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 86
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database sekolaha;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [(none)]> use sekolaha;
+Database changed
+MariaDB [sekolaha]> create table siswa(
+    -> id int auto_increment primary key,
+    -> nama varchar(100),
+    -> kelas varchar(20),
+    -> alamat varchar(100)
+    -> );
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [sekolaha]> insert into siswa (nama, kelas, alamat) values
+    -> ('Ammar','XI RPL 2','MEDAN'),
+    -> ('Ghozi','XI RPL 2','MEDAN'),
+    -> ('Daffa','XI RPL 2','MEDAN'),
+    -> ('Iqbal','XI RPL 2','MEDAN'),
+    -> ('Fazki','XI RPL 2','MEDAN');
+Query OK, 5 rows affected (0.007 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [sekolaha]> select * from siswa;
++----+-------+----------+--------+
+| id | nama  | kelas    | alamat |
++----+-------+----------+--------+
+|  1 | Ammar | XI RPL 2 | MEDAN  |
+|  2 | Ghozi | XI RPL 2 | MEDAN  |
+|  3 | Daffa | XI RPL 2 | MEDAN  |
+|  4 | Iqbal | XI RPL 2 | MEDAN  |
+|  5 | Fazki | XI RPL 2 | MEDAN  |
++----+-------+----------+--------+
+5 rows in set (0.003 sec)
+
+MariaDB [sekolaha]> select nama, kelas from siswa;
++-------+----------+
+| nama  | kelas    |
++-------+----------+
+| Ammar | XI RPL 2 |
+| Ghozi | XI RPL 2 |
+| Daffa | XI RPL 2 |
+| Iqbal | XI RPL 2 |
+| Fazki | XI RPL 2 |
++-------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [sekolaha]> select nama, kelas from siswa;
++-------+----------+
+| nama  | kelas    |
++-------+----------+
+| Ammar | XI RPL 2 |
+| Ghozi | XI RPL 2 |
+| Daffa | XI RPL 2 |
+| Iqbal | XI RPL 2 |
+| Fazki | XI RPL 2 |
++-------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [sekolaha]> update siswa
+    -> set alamat = 'pematangsiantar'
+    -> where id = 1;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sekolaha]> select * from siswa;
++----+-------+----------+-----------------+
+| id | nama  | kelas    | alamat          |
++----+-------+----------+-----------------+
+|  1 | Ammar | XI RPL 2 | pematangsiantar |
+|  2 | Ghozi | XI RPL 2 | MEDAN           |
+|  3 | Daffa | XI RPL 2 | MEDAN           |
+|  4 | Iqbal | XI RPL 2 | MEDAN           |
+|  5 | Fazki | XI RPL 2 | MEDAN           |
++----+-------+----------+-----------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sekolaha]> menghapus data
+    -> delete from siswa
+    -> where id = 5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'menghapus data
+delete from siswa
+where id = 5' at line 1
+MariaDB [sekolaha]> delete from siswa
+    -> where id = 5;
+Query OK, 1 row affected (0.015 sec)
+
+MariaDB [sekolaha]> select * from siswa;
++----+-------+----------+-----------------+
+| id | nama  | kelas    | alamat          |
++----+-------+----------+-----------------+
+|  1 | Ammar | XI RPL 2 | pematangsiantar |
+|  2 | Ghozi | XI RPL 2 | MEDAN           |
+|  3 | Daffa | XI RPL 2 | MEDAN           |
+|  4 | Iqbal | XI RPL 2 | MEDAN           |
++----+-------+----------+-----------------+
+4 rows in set (0.001 sec)
+
+MariaDB [sekolaha]> select * from siswa
+    -> order by nama asc;
++----+-------+----------+-----------------+
+| id | nama  | kelas    | alamat          |
++----+-------+----------+-----------------+
+|  1 | Ammar | XI RPL 2 | pematangsiantar |
+|  3 | Daffa | XI RPL 2 | MEDAN           |
+|  2 | Ghozi | XI RPL 2 | MEDAN           |
+|  4 | Iqbal | XI RPL 2 | MEDAN           |
++----+-------+----------+-----------------+
+4 rows in set (0.001 sec)
+
+MariaDB [sekolaha]> celect count(*) AS JUMLAH_siswa
+    -> from siswa;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'celect count(*) AS JUMLAH_siswa
+from siswa' at line 1
+MariaDB [sekolaha]> select count(*) AS JUMLAH_siswa
+    -> from siswa;
++--------------+
+| JUMLAH_siswa |
++--------------+
+|            4 |
++--------------+
+1 row in set (0.001 sec)
+
+MariaDB [sekolaha]> desc siswa;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int(11)      | NO   | PRI | NULL    | auto_increment |
+| nama   | varchar(100) | YES  |     | NULL    |                |
+| kelas  | varchar(20)  | YES  |     | NULL    |                |
+| alamat | varchar(100) | YES  |     | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+4 rows in set (0.021 sec)
+
+MariaDB [sekolaha]> show tables;
++--------------------+
+| Tables_in_sekolaha |
++--------------------+
+| siswa              |
++--------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sekolaha]> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'database' at line 1
+MariaDB [sekolaha]> show databases;
++--------------------------+
+| Database                 |
++--------------------------+
+| aplikas penjualan mobil  |
+| aplikasi_penjualan mobil |
+| aurelya_echa             |
+| db_aplikasi_minuman      |
+| db_iphone                |
+| db_kendaraan             |
+| db_login_user            |
+| db_parkir                |
+| db_pegawai               |
+| db_sekolah               |
+| db_smk3                  |
+| dbrs                     |
+| docter                   |
+| dokter                   |
+| echaaaaa                 |
+| ecommerce_atk            |
+| information_schema       |
+| kasir_retail             |
+| klinik_adit              |
+| klinik_sederhana         |
+| murid                    |
+| muridrpl                 |
+| mysql                    |
+| pelajar                  |
+| pendaftaran_siswa        |
+| performance_schema       |
+| perpustakaan digital     |
+| phpmyadmin               |
+| sarana sekolah           |
+| sekolah                  |
+| sekolaha                 |
+| siswarpl                 |
+| siswarpl1                |
+| test                     |
++--------------------------+
+34 rows in set (0.002 sec)
+
+MariaDB [sekolaha]>
